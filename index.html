@@ -39,6 +39,7 @@ h1{font-size:clamp(46px,6.6vw,104px);line-height:1.05;white-space:nowrap}
 .title .en{font-size:clamp(18px,1.8vw,26px);margin:.5em 0 1em}
 .title p{font-size:clamp(16px,1.3vw,19px);max-width:26em}
 .go{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 26px;border-radius:4px}
+button.go{border:0;font:inherit;font-weight:600;cursor:pointer;margin-top:16px}
 .go:hover{background:#96141f}
 
 .two{display:grid;grid-template-columns:minmax(0,var(--l,7fr)) minmax(0,var(--r,5fr));gap:clamp(28px,5vw,80px);align-items:center}
@@ -168,6 +169,7 @@ footer p{max-width:none;margin-bottom:.4em}
   <div class="in">
     <h2>貼身揮扇，再請使魔幫忙</h2>
     <video id="clip" src="img/fight.mp4" poster="img/fight.webp" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="實機影片：蕾娜從火把召喚火使魔，擊倒史萊姆，再以火圈與折扇打倒石像鬼"></video>
+    <button class="go" id="sound" type="button">開啟聲音</button>
     <div class="moves">
       <div><h3>折扇連段</h3><p>三連擊、滑鏟、飛踢，按住攻擊蓄力可以使出旋風扇舞。揮扇之間也能放出魔法光彈。</p></div>
       <div><h3>從場景裡召喚</h3><p>對著噴泉或火堆放出共鳴光球，水或火的使魔就會現身。按住蓄力再放開，請牠出手。</p></div>
@@ -256,7 +258,12 @@ footer p{max-width:none;margin-bottom:.4em}
   ];
   at('map').innerHTML = places.map(([f, n, t, big]) => `<figure${big ? ' class="big"' : ''}><img src="img/${f}.webp" loading="lazy" width="1200" height="675" alt="${n}的實機畫面"><figcaption><b>${n}</b>${t}</figcaption></figure>`).join('');
 
-  const clip = at('clip');
+  const clip = at('clip'), sound = at('sound');
+  sound.addEventListener('click', () => {
+    clip.muted = !clip.muted;
+    if (!clip.muted) { clip.volume ||= 1; clip.currentTime = 0; clip.play().catch(() => {}); }
+  });
+  clip.addEventListener('volumechange', () => { sound.textContent = clip.muted || !clip.volume ? '開啟聲音' : '關閉聲音'; });
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) new IntersectionObserver(([e]) => { e.isIntersecting ? clip.play().catch(() => {}) : clip.pause(); }, { threshold: 0.4 }).observe(clip);
 }
 </script>
