@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瑪娜的繼承者</title>
+<meta name="description" content="手繪風動作角色扮演遊戲。魔導武者蕾娜帶著一把紅白折扇走進南境，尋找沒有人記得的魔法。">
+<meta property="og:title" content="瑪娜的繼承者 Heir of the Mana">
+<meta property="og:description" content="手繪風動作角色扮演遊戲，由 AI 製作。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davislinyd.github.io/mana-heir/">
+<meta property="og:image" content="https://davislinyd.github.io/mana-heir/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1b3d">
+<link rel="icon" href="img/a_enemy_slime_idle0.webp">
+<style>
+@font-face{font-family:Kai;src:url(font/kai.woff2) format("woff2");font-display:swap}
+:root{--night:#2b1b3d;--ink:#2b1b3d;--red:#b51f2e;--leaf:#dce8bd;--sky:#f3edf7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,.kai{font-family:Kai,"Kaiti TC",serif;font-weight:700;line-height:1.2;margin:0}
+h2{font-size:clamp(30px,4vw,48px);margin-bottom:.5em;text-wrap:balance}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:36em}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1240px;margin-inline:auto}
+
+.hero{position:relative;color:var(--ink);background:var(--sky)}
+.hero>img{width:100%;height:min(100svh,62vw);min-height:560px;object-fit:cover;object-position:60% 40%}
+nav{position:absolute;inset:0 0 auto;z-index:1;display:flex;flex-wrap:wrap;gap:4px 26px;padding:18px max(5vw,20px)}
+nav a{text-decoration:none;padding:8px 0;font-size:16px;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.title{position:absolute;left:max(5vw,20px);top:50%;transform:translateY(-56%);width:min(50vw,620px)}
+h1{font-size:clamp(46px,6.6vw,104px);line-height:1.05;white-space:nowrap}
+.title .en{font-size:clamp(18px,1.8vw,26px);margin:.5em 0 1em}
+.title p{font-size:clamp(16px,1.3vw,19px);max-width:26em}
+.go{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 26px;border-radius:4px}
+.go:hover{background:#96141f}
+
+.two{display:grid;grid-template-columns:minmax(0,var(--l,7fr)) minmax(0,var(--r,5fr));gap:clamp(28px,5vw,80px);align-items:center}
+.two img{width:100%;border-radius:4px}
+blockquote.kai{margin:.6em 0 .8em -.4em;font-size:clamp(22px,2.2vw,30px);color:var(--red)}
+
+.day{background:var(--night);color:#f4ecff}
+.stage{position:relative;aspect-ratio:16/9;max-height:92svh;width:100%;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dial{padding:22px max(5vw,20px) 56px;display:flex;align-items:center;gap:24px}
+.dial output{font-size:26px;flex:0 0 5.2em}
+input[type=range]{flex:1;height:44px;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffe9b8,#cfe6a8 25%,#f0b45c 40%,#8a5a7c 58%,#3f4f94 70%,#3f4f94 82%,#f1b48a)}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffe9b8,#cfe6a8 25%,#f0b45c 40%,#8a5a7c 58%,#3f4f94 70%,#3f4f94 82%,#f1b48a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--red)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--red)}
+
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:36px}
+figure{margin:0;position:relative;grid-column:span 2}
+figure.big{grid-column:span 3}
+figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+figcaption{padding:8px 2px 14px;font-size:16px}
+figcaption b{font-family:Kai,"Kaiti TC",serif;font-size:20px;margin-right:.6em}
+
+.fight{background:var(--sky)}
+.fight video{width:100%;border-radius:4px;background:#000}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
+.moves p{font-size:16px;margin:.5em 0 0}
+
+.cast{background:var(--leaf);padding-bottom:0}
+.laina{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:end}
+.laina>div{align-self:center}
+.laina .pose{height:clamp(300px,38vw,440px);width:auto}
+.spirits{display:grid;gap:28px;padding-bottom:40px}
+.spirits div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}
+.spirits img{height:130px;width:auto;margin-inline:auto}
+.spirits p{font-size:16px;margin:.3em 0 0}
+.foes{background:#4c6b3a;color:#fff;padding:44px max(5vw,20px) 52px}
+.foes ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.foes li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.foes img{height:150px;width:auto;max-width:100%;object-fit:contain;margin-bottom:16px}
+.foes p{font-size:16px;margin:.4em 0 0}
+
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:40px 0}
+.who div{border-top:4px solid var(--red);padding-top:16px}
+.who p{font-size:16px;margin:.5em 0 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:0}
+.nums dt{font-size:16px}
+.nums dd{margin:0;font-family:Kai,serif;font-size:clamp(34px,4.6vw,60px);line-height:1.15;color:var(--red)}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+small{font-size:15px;line-height:1.7;display:block;margin-top:32px;max-width:48em}
+
+.now{background:var(--night);color:#f4ecff}
+.now ul{padding:0;margin:0;list-style:none}
+.now li{padding:14px 0;border-top:1px solid #6a5580;display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px}
+footer{background:var(--night);color:#d8cbe6;padding:0 max(5vw,20px) 48px;font-size:15px}
+footer .in{border-top:1px solid #6a5580;padding-top:24px}
+footer p{max-width:none;margin-bottom:.4em}
+
+@media(max-width:900px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .moves,.who,.nums,.foes ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .laina{grid-template-columns:minmax(0,1fr) auto}
+  .laina .spirits{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .hero{background:var(--night);color:#fff}
+  .hero>img{height:112vw;max-height:72svh;min-height:0;object-position:77% 50%}
+  nav{color:var(--ink);gap:0 18px;padding-top:8px}
+  .title{position:static;transform:none;width:auto;padding:28px 20px 44px}
+  h1{font-size:clamp(40px,12.4vw,64px)}
+  figure{grid-column:span 3}figure.big,figure:nth-child(5){grid-column:1/-1}
+  figcaption b{display:block}
+  .stage{aspect-ratio:4/3}
+  .dial{flex-wrap:wrap;gap:4px 24px}.dial input{flex:1 0 100%}
+  .laina .pose{height:240px}
+  .laina .spirits{grid-template-columns:minmax(0,1fr)}
+  .now li{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="頁面導覽"><a href="#world">世界</a><a href="#places">南境</a><a href="#fight">戰鬥</a><a href="#cast">角色</a><a href="#making">製作</a></nav>
+  <img src="img/title.webp" width="1536" height="864" alt="紫髮長馬尾的蕾娜握著折扇站在樹下，眺望湖對岸長滿苔蘚的神殿">
+  <div class="title">
+    <h1>瑪娜的繼承者</h1>
+    <div class="kai en" lang="en">Heir of the Mana</div>
+    <p>手繪風動作角色扮演遊戲。魔導武者蕾娜帶著一把紅白折扇走進南境，尋找沒有人記得的魔法。</p>
+    <a class="go" href="#fight">看實機影片</a>
+  </div>
+</header>
+
+<main>
+<section class="band" id="world">
+  <div class="in two">
+    <img src="img/arrive.webp" width="1300" height="867" loading="lazy" alt="蕾娜站在山坡上，下方是冒著一縷煙的旅營，遠處有神殿與湖">
+    <div>
+      <h2>魔王被討伐之後的大陸</h2>
+      <p>戰爭結束了，大陸回到平靜。古代法師留下的神殿長滿苔蘚，水、火與水晶裡還流動著瑪娜。</p>
+      <p>旅店的布告欄上，夾著一張沒有署名的字條：</p>
+      <blockquote class="kai">「南境有沒人記得的魔法。」</blockquote>
+      <p>沒人記得的魔法，通常也沒什麼用。蕾娜收集的就是這種。她趕到邊境的旅營想借個火，營火卻早就滅了，一個人也沒有。</p>
+    </div>
+  </div>
+</section>
+
+<section class="day" aria-labelledby="day-h">
+  <div class="band head" style="padding-bottom:36px"><div class="in">
+    <h2 id="day-h">同一座旅營，從清晨到深夜</h2>
+    <p>遊戲裡的一天是 16 分鐘。光線和燈火隨時間改變，草木被風吹動，有時下雨，山上會下雪。拖動下方的時間看看。</p>
+  </div></div>
+  <div class="stage" id="stage" role="img" aria-label="旅營在不同時間的實機畫面"></div>
+  <div class="dial"><output class="kai" for="hour" id="when">黃昏</output><input type="range" id="hour" min="0" max="800" value="300" aria-label="一天中的時間"></div>
+</section>
+
+<section class="band" id="places">
+  <div class="in">
+    <h2>南境是一整張連續的地圖</h2>
+    <p>雪山、熔岩、古林和海岸都在同一張地圖上，走過去不必切換畫面。</p>
+    <div class="map" id="map"></div>
+  </div>
+</section>
+
+<section class="band fight" id="fight">
+  <div class="in">
+    <h2>貼身揮扇，再請使魔幫忙</h2>
+    <video id="clip" src="img/fight.mp4" poster="img/fight.webp" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="實機影片：蕾娜從火把召喚火使魔，擊倒史萊姆，再以火圈與折扇打倒石像鬼"></video>
+    <div class="moves">
+      <div><h3>折扇連段</h3><p>三連擊、滑鏟、飛踢，按住攻擊蓄力可以使出旋風扇舞。揮扇之間也能放出魔法光彈。</p></div>
+      <div><h3>從場景裡召喚</h3><p>對著噴泉或火堆放出共鳴光球，水或火的使魔就會現身。按住蓄力再放開，請牠出手。</p></div>
+      <div><h3>藏起魔力</h3><p>壓抑魔力、放慢腳步，敵人就不容易察覺，可以繞到背後再出手。</p></div>
+      <div><h3>民間魔法</h3><p>有些魔法不是為了戰鬥而生，例如讓花朵盛開的魔法。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cast" id="cast">
+  <div class="in">
+    <div class="laina">
+      <div><h2>蕾娜</h2><p>話不多的魔導武者。比起站在遠處詠唱，她更習慣走上前，用折扇和踢擊解決。</p><p>旅行的目的是收集民間魔法，越沒用的越好。</p></div>
+      <img class="pose" src="img/laina.webp" width="190" height="470" loading="lazy" alt="蕾娜的正面：紫色長馬尾，紅白勁裝，右手握著收起的折扇">
+      <div class="spirits">
+        <div><img src="img/a_spirit_water_follow0.webp" loading="lazy" alt="水使魔溫蒂妮"><div style="display:block"><h3>溫蒂妮</h3><p>水的使魔。治療傷勢，也能讓熔岩冷卻。</p></div></div>
+        <div><img src="img/a_spirit_fire_follow0.webp" loading="lazy" alt="火使魔伊格尼斯"><div style="display:block"><h3>伊格尼斯</h3><p>火的使魔。融開冰牆，點亮熄滅的火盆。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="foes" aria-label="敵人"><ul>
+      <li><img src="img/a_enemy_slime_idle0.webp" loading="lazy" alt=""><h3>史萊姆</h3><p>頭上長著嫩芽，到處都是。</p></li>
+      <li><img src="img/a_enemy_gargoyle_hover0.webp" loading="lazy" alt=""><h3>石像鬼</h3><p>平時是雕像，靠近才會醒來。</p></li>
+      <li><img src="img/a_enemy_mimic_chase0.webp" loading="lazy" alt=""><h3>寶箱怪</h3><p>打開之前，看仔細一點。</p></li>
+      <li><img src="img/a_enemy_demon_scout_idle0.webp" loading="lazy" alt=""><h3>魔族斥候</h3><p>沿著固定路線巡邏，會放魔法。</p></li>
+</ul></section>
+
+<section class="band" id="making">
+  <div class="in">
+    <h2>AI 動手製作，人決定方向</h2>
+    <p>程式、美術、劇情、音樂和測試都交給 AI。人負責選擇風格、試聽、試玩，以及決定什麼該重做。</p>
+    <div class="who">
+      <div><h3>一個人</h3><p>提出想法，挑選畫風與聲音，試玩後要求修改。</p></div>
+      <div><h3>Claude</h3><p>專案管理與大部分程式，劇情定稿，十首音樂中的九首。</p></div>
+      <div><h3>GPT</h3><p>全部手繪圖：地面、物件、人物、插圖與標題。</p></div>
+      <div><h3>Gemini</h3><p>關卡與任務設計，劇本初稿，人物動作，一首音樂。</p></div>
+    </div>
+    <dl class="nums">
+      <div><dt>從企劃展開到南境完成</dt><dd>5 天</dd></div>
+      <div><dt>行 TypeScript 程式</dt><dd>3.2 萬</dd></div>
+      <div><dt>項自動測試</dt><dd>367</dd></div>
+      <div><dt>個目標，由程式自動從頭玩到結局</dt><dd>51</dd></div>
+    </dl>
+    <small>三個 AI 也擔任測試員，各自試玩、互相討論後回報問題。鳥鳴和部分敵人的叫聲取自公有領域的錄音。</small>
+  </div>
+</section>
+
+<section class="band now" id="now">
+  <div class="in two" style="--l:5fr;--r:7fr">
+    <h2>目前進度</h2>
+    <ul>
+      <li><b>南境</b><span>完成，可以從頭玩到結局。</span></li>
+      <li><b>西、北、東境</b><span>已有劇情文本，還沒有做進遊戲。</span></li>
+      <li><b>開發狀態</b><span>2026 年 12 月起暫停。</span></li>
+      <li><b>遊玩方式</b><span>在電腦的瀏覽器執行，支援鍵盤、滑鼠與 PS5 手把。目前沒有公開提供遊玩或下載。</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="in"><p>這不是商品，只是做給自己玩的小遊戲，不販售，也沒有任何商業用途。</p><p>《瑪娜的繼承者》Heir of the Mana。場景與戰鬥都是開發中的實機畫面。標題字型為<a href="font/OFL.txt">霞鶩文楷 TC</a>，依 SIL Open Font License 1.1 使用。</p></div></footer>
+
+<script>
+{
+  const at = (id) => document.getElementById(id);
+  const names = ['清晨', '白天', '午後', '黃昏', '天色漸暗', '入夜', '深夜', '天快亮了', '日出'];
+  at('stage').innerHTML = names.map((n, i) => `<img src="img/h${i}.webp" alt="" ${i === 3 ? '' : 'loading="lazy"'}>`).join('');
+  const shots = [...at('stage').children];
+  const turn = () => {
+    const v = at('hour').value / 100, k = Math.floor(v);
+    shots.forEach((s, i) => { s.style.opacity = i <= k ? 1 : i === k + 1 ? v - k : 0; });
+    at('when').textContent = names[Math.round(v)];
+    at('hour').setAttribute('aria-valuetext', names[Math.round(v)]);
+  };
+  at('hour').addEventListener('input', turn);
+  turn();
+
+  const places = [
+    ['p_snow', '雪線山口', '呼出的氣會變白，雪地裡有人堆了雪人。', 1],
+    ['p_lava', '熱泉岩地', '泉水旁邊就是流動的熔岩。', 1],
+    ['p_forest', '蒼苔古林', '樹冠遮住了大半的路。'],
+    ['p_lake', '鏡湖河谷', '黃昏時的木橋與睡蓮。'],
+    ['p_coast', '南境海岸', '沙灘邊開滿玫瑰，燈塔已經熄了火。'],
+    ['p_sundial', '苔蘚遺址', '倒塌的石柱之間，日晷還在。', 1],
+    ['p_rain', '苔蘚原野', '下雨天，路上積起水窪。', 1],
+  ];
+  at('map').innerHTML = places.map(([f, n, t, big]) => `<figure${big ? ' class="big"' : ''}><img src="img/${f}.webp" loading="lazy" width="1200" height="675" alt="${n}的實機畫面"><figcaption><b>${n}</b>${t}</figcaption></figure>`).join('');
+
+  const clip = at('clip');
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) new IntersectionObserver(([e]) => { e.isIntersecting ? clip.play().catch(() => {}) : clip.pause(); }, { threshold: 0.4 }).observe(clip);
+}
+</script>
+</body>
+</html>
